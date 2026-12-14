@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: SIGU
+    folder: SIGU
+    type: file
+    options: { path: /var/lib/grafana/dashboards }

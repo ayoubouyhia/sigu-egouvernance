@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SIGU – Présentation du projet</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --navy: #0d366b; --blue: #2a78d6; --blue-l: #cde2fb; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+    --line: #e1e0d9; --bg: #fcfcfb; --orange: #eb6834; --green: #0ca30c; --red: #d03b3b; --amber: #fab219;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #ddd; }
+  .slide { width: 1280px; height: 720px; background: var(--bg); position: relative; overflow: hidden;
+           page-break-after: always; break-after: page; padding: 56px 72px 60px; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--navy); }
+  .num { position: absolute; bottom: 24px; right: 40px; font-size: 13px; color: var(--muted); }
+  .foot { position: absolute; bottom: 24px; left: 72px; font-size: 13px; color: var(--muted); }
+  .kicker { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+  h1 { font-size: 40px; line-height: 1.15; margin-bottom: 26px; letter-spacing: -.01em; }
+  h2 { font-size: 20px; margin-bottom: 10px; }
+  p, li { font-size: 19px; line-height: 1.45; color: var(--ink2); }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  strong { color: var(--ink); }
+  .cols { display: grid; gap: 28px; align-items: start; }
+  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+  .card h2 { font-size: 19px; }
+  .card p, .card li { font-size: 16px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--blue-l); color: var(--navy); margin-bottom: 10px; }
+  .big { font-size: 46px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+  .shot { border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(13,54,107,.14); width: 100%; display: block; }
+  .shot-wrap { display: grid; grid-template-columns: 760px 1fr; gap: 34px; align-items: start; flex: 1; }
+  .callout { border-left: 4px solid var(--blue); padding: 4px 0 4px 16px; margin: 12px 0; }
+  .callout p { font-size: 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  th { text-align: left; color: var(--ink2); font-weight: 600; border-bottom: 2px solid #c3c2b7; padding: 9px 10px; }
+  td { border-bottom: 1px solid var(--line); padding: 9px 10px; color: var(--ink2); vertical-align: top; }
+  td strong { color: var(--ink); }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; color: var(--ink); }
+
+  /* Couverture */
+  .cover { background: var(--navy); color: #fff; justify-content: center; padding: 72px 90px; }
+  .cover::before { display: none; }
+  .cover .kicker { color: #86b6ef; }
+  .cover h1 { font-size: 50px; color: #fff; margin-bottom: 18px; }
+  .cover p { color: #cde2fb; font-size: 22px; max-width: 900px; }
+  .cover .meta { margin-top: 48px; font-size: 17px; color: #9ec5f4; line-height: 1.7; }
+  .cover .stripe { position: absolute; right: -120px; top: -120px; width: 520px; height: 520px; border-radius: 50%;
+                   border: 70px solid rgba(255,255,255,.06); }
+  .section { background: var(--navy); color: #fff; justify-content: center; }
+  .section::before { display: none; }
+  .section .kicker { color: #86b6ef; } .section h1 { color: #fff; font-size: 48px; } .section p { color: #cde2fb; }
+  .section .num { color: #9ec5f4; }
+
+  /* Diagrammes */
+  .flow { display: flex; align-items: center; gap: 14px; }
+  .box { background: #fff; border: 2px solid var(--navy); border-radius: 12px; padding: 14px 16px; text-align: center; font-size: 15px; color: var(--ink); font-weight: 600; }
+  .box small { display: block; font-weight: 400; color: var(--ink2); font-size: 13px; margin-top: 4px; }
+  .box.blue { background: var(--blue-l); border-color: var(--blue); }
+  .box.ghost { border-style: dashed; border-color: var(--muted); }
+  .arrow { color: var(--navy); font-size: 26px; font-weight: 700; }
+  .step { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .pipeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; position: relative; margin: 10px 0 26px; }
+  .pipeline .stage { text-align: center; position: relative; padding: 0 6px; }
+  .pipeline .dot { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; display: grid; place-items: center; margin: 0 auto 10px; position: relative; z-index: 2; }
+  .pipeline .stage:not(:last-child)::after { content: ""; position: absolute; top: 22px; left: 50%; width: 100%; height: 3px; background: var(--blue-l); z-index: 1; }
+  .pipeline b { display: block; font-size: 15px; }
+  .pipeline span { font-size: 13px; color: var(--ink2); }
+  .bar { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--blue); border-radius: 6px; }
+  .metric-row { display: grid; grid-template-columns: 150px 1fr 60px; gap: 12px; align-items: center; font-size: 15px; margin: 9px 0; color: var(--ink2); }
+  .metric-row b { text-align: right; color: var(--ink); }
+  .badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 9px; border-radius: 99px; }
+  .b-ok { background: #e3f4e3; color: #006300; } .b-warn { background: #fdf1d4; color: #7a5200; } .b-no { background: #f8e1e1; color: #9c1f1f; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="stripe"></div>
+  <div class="kicker">Déploiement de projet intelligent · Appel d'offres, lot unique</div>
+  <h1>SIGU : système intelligent de pilotage, de suivi et d'évaluation de la gouvernance</h1>
+  <p>Une plateforme E-Gouvernance pour une commune : indicateurs, projets du PAC, réclamations citoyennes et évaluation, avec des modèles d'IA déployés et supervisés en production.</p>
+  <div class="meta">EMSI · 5<sup>e</sup> année Data &amp; IA<br>Année universitaire 2026–2027</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Contexte</div>
+  <h1>L'objet du marché</h1>
+  <div class="cols c2">
+    <div>
+      <div class="callout"><p style="font-size:20px;color:var(--ink)"><em>« Mise en place d'un système intelligent intégrant des outils de pilotage, de suivi et d'évaluation de la gouvernance (E-Gouvernance) » · lot unique, séance publique.</em></p></div>
+      <p style="margin-top:18px">Nous avons retenu le cas d'une <strong>commune marocaine</strong>. Elle exécute un <strong>Plan d'Action Communal</strong>, reçoit des réclamations des citoyens et doit rendre compte au conseil et aux habitants.</p>
+    </div>
+    <div class="card">
+      <h2>Constats de départ</h2>
+      <ul>
+        <li>Indicateurs dispersés dans des fichiers Excel, consolidés à la main</li>
+        <li>Retards de projets détectés trop tard</li>
+        <li>Réclamations reçues en français, en arabe et en darija, triées manuellement</li>
+        <li>Aucune mesure objective de la performance des directions</li>
+        <li>Obligations de transparence : loi 31-13 (accès à l'information), loi 09-08 (données personnelles)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num">2</div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Réponse</div>
+  <h1>Trois volets du cahier des charges, une seule plateforme</h1>
+  <div class="cols c3">
+    <div class="card"><span class="tag">Pilotage</span><h2>Voir où en est la commune</h2>
+      <p>Tableau de bord consolidé : <strong>indice de gouvernance</strong> sur 100, scores par axe, 9 indicateurs avec cible, statut et tendance.</p>
+      <p style="margin-top:10px"><strong>IA</strong> : prévision à 6 mois de chaque indicateur.</p></div>
+    <div class="card"><span class="tag">Suivi</span><h2>Agir avant qu'il soit trop tard</h2>
+      <p>Portefeuille des projets du PAC, file des réclamations, anomalies à qualifier, piste d'audit.</p>
+      <p style="margin-top:10px"><strong>IA</strong> : risque de retard des projets, classement automatique des réclamations, détection d'anomalies.</p></div>
+    <div class="card"><span class="tag">Évaluation</span><h2>Mesurer objectivement</h2>
+      <p>Classement des directions sur 3 dimensions : performance des indicateurs, maîtrise des projets, réactivité aux citoyens.</p>
+      <p style="margin-top:10px"><strong>IA</strong> : registre et surveillance des modèles (gouvernance de l'IA).</p></div>
+  </div>
+  <div class="num">3</div>
+</section>
+
+<!-- 4 Architecture -->
+<section class="slide">
+  <div class="kicker">Architecture</div>
+  <h1>Architecture technique en microservices</h1>
+  <div class="flow" style="margin-top:20px;justify-content:space-between">
+    <div class="step"><div class="box ghost">Citoyen<small>portail public</small></div><div class="box ghost">Élus et agents<small>navigateur</small></div></div>
+    <div class="arrow">→</div>
+    <div class="box blue" style="width:200px">Frontend<small>React + Recharts<br>servi par Nginx · :8080</small></div>
+    <div class="arrow">→</div>
+    <div class="box" style="width:240px">API FastAPI · :8000<small>JWT + RBAC · audit<br>pilotage · projets · réclamations · IA</small></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="box">PostgreSQL 16<small>données métier</small></div><div class="box blue">Modèles IA<small>artefacts versionnés<br>+ registre</small></div></div>
+  </div>
+  <div class="flow" style="margin:22px 0 0 520px">
+    <div class="arrow">↓</div><span style="font-size:14px;color:var(--ink2)">/metrics</span>
+  </div>
+  <div class="flow" style="margin:8px 0 0 440px">
+    <div class="box" style="width:180px">Prometheus<small>collecte · :9090</small></div><div class="arrow">→</div>
+    <div class="box" style="width:180px">Grafana<small>tableaux d'exploitation · :3000</small></div>
+  </div>
+  <div class="cols c4" style="margin-top:30px">
+    <p style="font-size:15px"><strong>5 conteneurs</strong> orchestrés par docker-compose</p>
+    <p style="font-size:15px"><strong>Configuration 12-factor</strong> : tout passe par variables d'environnement</p>
+    <p style="font-size:15px"><strong>Healthchecks</strong> Docker sur l'API et la base</p>
+    <p style="font-size:15px"><strong>Images immuables</strong> : modèles entraînés au build</p>
+  </div>
+  <div class="num">4</div>
+</section>
+
+<!-- 5 Stack + données -->
+<section class="slide">
+  <div class="kicker">Choix techniques</div>
+  <h1>Stack et modèle de données</h1>
+  <div class="cols c2">
+    <table>
+      <tr><th>Couche</th><th>Technologie</th><th>Pourquoi</th></tr>
+      <tr><td><strong>Interface</strong></td><td>React 18, Vite, Recharts</td><td>SPA rapide, graphiques interactifs</td></tr>
+      <tr><td><strong>API</strong></td><td>FastAPI, Pydantic, SQLAlchemy 2</td><td>Validation stricte, OpenAPI généré</td></tr>
+      <tr><td><strong>Données</strong></td><td>PostgreSQL 16 (SQLite en dev)</td><td>Robuste, standard du secteur public</td></tr>
+      <tr><td><strong>IA</strong></td><td>scikit-learn, statsmodels</td><td>Modèles explicables, légers à servir</td></tr>
+      <tr><td><strong>Sécurité</strong></td><td>JWT, bcrypt, RBAC 4 rôles</td><td>Moindre privilège</td></tr>
+      <tr><td><strong>Exploitation</strong></td><td>Docker, GitHub Actions, Prometheus, Grafana</td><td>Déploiement reproductible, supervision</td></tr>
+    </table>
+    <div class="card">
+      <h2>8 entités principales</h2>
+      <ul>
+        <li><strong>Entité</strong> (direction ou service) · <strong>Utilisateur</strong> (rôle)</li>
+        <li><strong>KPI</strong> (axe, cible, sens) → <strong>Mesure</strong> mensuelle</li>
+        <li><strong>Anomalie</strong> (score, explication, statut)</li>
+        <li><strong>Projet</strong> du PAC (budget, avancement, risque prédit, facteurs)</li>
+        <li><strong>Réclamation</strong> (catégorie prédite, confiance, validée, version du modèle)</li>
+        <li><strong>AuditLog</strong> : qui, quoi, quand</li>
+      </ul>
+      <p style="margin-top:12px;font-size:15px">Chaque prédiction stocke la <strong>version du modèle</strong> qui l'a produite : la traçabilité est complète.</p>
+    </div>
+  </div>
+  <div class="num">5</div>
+</section>
+
+<!-- 6 Section IA -->
+<section class="slide section">
+  <div class="kicker">Partie 2</div>
+  <h1>Les modèles d'intelligence artificielle</h1>
+  <p style="font-size:22px">Quatre modèles, chacun relié à une décision concrète et supervisé par un humain.</p>
+  <div class="num">6</div>
+</section>
+
+<!-- 7 Classifieur -->
+<section class="slide">
+  <div class="kicker">IA 1 · Suivi des réclamations</div>
+  <h1>Classer et router les réclamations en 3 langues</h1>
+  <div class="cols c2">
+    <div>
+      <ul>
+        <li><strong>Entrée</strong> : texte libre en français, arabe ou darija (écrite en lettres latines : « zbel ma tjma3ch »)</li>
+        <li><strong>Modèle</strong> : TF-IDF sur les <strong>mots</strong> et sur les <strong>n-grammes de caractères</strong> (2 à 5), puis régression logistique</li>
+        <li><strong>Sortie</strong> : 8 catégories → service destinataire, plus détection d'urgence</li>
+        <li><strong>Garde-fou</strong> : sous <strong>55 % de confiance</strong>, la réclamation part en revue humaine et n'est pas routée automatiquement</li>
+      </ul>
+      <div class="callout"><p>Les n-grammes de caractères résistent aux fautes de frappe et aux graphies variables de la darija (7 → <bdi>ح</bdi>, 3 → <bdi>ع</bdi>, 9 → <bdi>ق</bdi>).</p></div>
+    </div>
+    <div class="card">
+      <h2>Évaluation honnête</h2>
+      <p style="font-size:15px;margin-bottom:12px">Le jeu de test ne contient que des <strong>formulations jamais vues</strong> à l'entraînement (découpage par groupe). Un découpage aléatoire donnait 100 %, un score trompeur.</p>
+      <div class="metric-row"><span>Exactitude</span><div class="bar"><i style="width:86.5%"></i></div><b>0,86</b></div>
+      <div class="metric-row"><span>F1 macro</span><div class="bar"><i style="width:84.9%"></i></div><b>0,85</b></div>
+      <div class="metric-row"><span>F1 français</span><div class="bar"><i style="width:82.1%"></i></div><b>0,82</b></div>
+      <div class="metric-row"><span>F1 darija</span><div class="bar"><i style="width:82.1%"></i></div><b>0,82</b></div>
+      <div class="metric-row"><span>F1 arabe</span><div class="bar"><i style="width:52.8%;background:var(--orange)"></i></div><b>0,53</b></div>
+      <p style="font-size:14px;margin-top:10px">Point faible identifié : l'arabe standard. Piste d'amélioration : AraBERT ou DarijaBERT.</p>
+    </div>
+  </div>
+  <div class="num">7</div>
+</section>
+
+<!-- 8 Risque retard -->
+<section class="slide">
+  <div class="kicker">IA 2 · Suivi des projets</div>
+  <h1>Prédire le retard des projets et l'expliquer</h1>
+  <div class="cols c2">
+    <div>
+      <ul>
+        <li><strong>Modèle</strong> : Gradient Boosting entraîné sur 1 500 projets clôturés</li>
+        <li><strong>Cible</strong> : retard de plus de 60 jours sur la date de fin prévue</li>
+        <li><strong>Variables</strong> : type, budget, durée, nombre de lots, avenants, historique du prestataire, écart entre consommation budgétaire et avancement physique</li>
+        <li><strong>Résultat</strong> : ROC-AUC = <strong>0,70</strong>, réaliste pour un phénomène très bruité</li>
+        <li><strong>Recalcul immédiat</strong> à chaque mise à jour d'un projet, tracé dans le journal d'audit</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Exemple : bassin de rétention, risque 87 %</h2>
+      <p style="font-size:15px;margin-bottom:10px">Explication locale : on remplace chaque variable par sa valeur médiane et on mesure l'effet sur la probabilité.</p>
+      <div class="metric-row" style="grid-template-columns:230px 1fr 70px"><span>Budget consommé en avance</span><div class="bar"><i style="width:100%;background:var(--red)"></i></div><b>+23 pts</b></div>
+      <div class="metric-row" style="grid-template-columns:230px 1fr 70px"><span>Historique du prestataire</span><div class="bar"><i style="width:39%;background:var(--red)"></i></div><b>+9 pts</b></div>
+      <div class="metric-row" style="grid-template-columns:230px 1fr 70px"><span>Type de projet (assainissement)</span><div class="bar"><i style="width:17%;background:var(--red)"></i></div><b>+4 pts</b></div>
+      <div class="metric-row" style="grid-template-columns:230px 1fr 70px"><span>Nombre de lots</span><div class="bar"><i style="width:22%;background:var(--green)"></i></div><b>−5 pts</b></div>
+      <p style="font-size:14px;margin-top:10px">Un élu comprend <strong>pourquoi</strong> le projet est à risque, pas seulement <strong>qu'il</strong> l'est.</p>
+    </div>
+  </div>
+  <div class="num">8</div>
+</section>
+
+<!-- 9 Prévision + anomalies -->
+<section class="slide">
+  <div class="kicker">IA 3 et 4 · Pilotage des indicateurs</div>
+  <h1>Prévoir les indicateurs et repérer les anomalies</h1>
+  <div class="cols c2">
+    <div class="card">
+      <span class="tag">Prévision</span><h2>Holt-Winters amorti et saisonnier</h2>
+      <p>Horizon de 6 mois avec intervalles à 80 % et 95 %. Chaque KPI est <strong>backtesté</strong> sur ses 6 derniers mois et comparé au modèle naïf saisonnier.</p>
+      <table style="margin-top:12px;font-size:14px">
+        <tr><th>KPI</th><th class="n" style="text-align:right">MAPE</th><th class="n" style="text-align:right">Naïf</th></tr>
+        <tr><td>Démarches en ligne</td><td class="n">8,0 %</td><td class="n">23,9 %</td></tr>
+        <tr><td>Exécution budgétaire</td><td class="n">6,5 %</td><td class="n">12,9 %</td></tr>
+        <tr><td>Délai des réclamations</td><td class="n">13,3 %</td><td class="n">21,6 %</td></tr>
+      </table>
+      <p style="font-size:14px;margin-top:8px">Meilleur que le modèle naïf sur les <strong>9 KPI sur 9</strong>.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Anomalies</span><h2>Régression robuste + z-score MAD</h2>
+      <p>Tendance et saisonnalité (Fourier) ajustées par une <strong>régression de Huber</strong>, insensible aux valeurs extrêmes. Un point est signalé au-delà de 3,5 écarts robustes.</p>
+      <div class="callout"><p><strong>Choix argumenté</strong> : sur 36 mois, la décomposition STL ajustait parfaitement chaque mois (résidus nuls) et produisait 110 fausses alertes. La méthode retenue retrouve les <strong>4 incidents injectés</strong> en tête de liste.</p></div>
+      <p style="font-size:15px">Chaque anomalie est <strong>confirmée ou rejetée</strong> par le contrôle de gestion.</p>
+    </div>
+  </div>
+  <div class="num">9</div>
+</section>
+
+<!-- 10 Section démo -->
+<section class="slide section">
+  <div class="kicker">Partie 3</div>
+  <h1>Démonstration de l'application</h1>
+  <p style="font-size:22px">Sept écrans, quatre rôles : Direction, Contrôle de gestion, Agent, Administrateur, plus le citoyen.</p>
+  <div class="num">10</div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">Pilotage</div>
+  <h1 style="margin-bottom:18px">Tableau de bord de la gouvernance</h1>
+  <div class="shot-wrap">
+    <img class="shot" src="captures/01_tableau.png" alt="Tableau de bord">
+    <div>
+      <ul style="padding-left:18px">
+        <li style="font-size:17px"><strong>Indice de gouvernance</strong> : moyenne des 6 axes</li>
+        <li style="font-size:17px">Projets à risque, réclamations, délai moyen</li>
+        <li style="font-size:17px">9 KPI : valeur, cible, tendance sur 12 mois</li>
+        <li style="font-size:17px">Statut toujours en <strong>icône + libellé</strong>, jamais par la couleur seule (accessibilité)</li>
+        <li style="font-size:17px">Un clic ouvre la prévision du KPI</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num">11</div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="kicker">Pilotage · Indicateurs</div>
+  <h1 style="margin-bottom:18px">Historique, prévision et anomalies</h1>
+  <div class="shot-wrap">
+    <img class="shot" src="captures/02_indicateur.png" alt="Prévision d'un indicateur">
+    <div>
+      <ul style="padding-left:18px">
+        <li style="font-size:17px">36 mois d'historique (ligne bleue)</li>
+        <li style="font-size:17px">Prévision à 6 mois (tirets) et son intervalle à 80 %</li>
+        <li style="font-size:17px">Anomalie détectée (point rouge) : le pic du délai de traitement</li>
+        <li style="font-size:17px">Erreur du backtest affichée : l'utilisateur sait à quel point se fier à la prévision</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num">12</div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="kicker">Suivi · Projets du PAC</div>
+  <h1 style="margin-bottom:18px">Portefeuille classé par risque de retard</h1>
+  <div class="shot-wrap">
+    <img class="shot" src="captures/03_projets.png" alt="Suivi des projets">
+    <div>
+      <ul style="padding-left:18px">
+        <li style="font-size:17px">Projets triés du plus au moins risqué</li>
+        <li style="font-size:17px">Fiche projet : risque, avancement, budget</li>
+        <li style="font-size:17px"><strong>« Pourquoi ce niveau de risque ? »</strong> : facteurs explicatifs</li>
+        <li style="font-size:17px">Une mise à jour (avancement, avenants) déclenche le recalcul et une ligne dans le journal d'audit</li>
+      </ul>
+    </div>
+  </div>
+  <div class="num">13</div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="kicker">Suivi · Réclamations</div>
+  <h1 style="margin-bottom:18px">Du portail citoyen au bon service</h1>
+  <div class="cols c2" style="gap:24px;margin-top:4px">
+    <img class="shot" src="captures/07_citoyen.png" alt="Portail citoyen">
+    <img class="shot" src="captures/04_reclamations.png" alt="File des réclamations">
+  </div>
+  <div class="cols c2" style="margin-top:22px;gap:24px">
+    <p style="font-size:16px"><strong>Citoyen</strong> : écrit en darija, reçoit un numéro de suivi. Catégorie, service et priorité sont attribués instantanément. Aucune donnée personnelle n'est demandée.</p>
+    <p style="font-size:16px"><strong>Agent</strong> : statistiques et file « À revoir » des réclamations à faible confiance, qu'il qualifie lui-même. Sa validation alimente l'exactitude terrain.</p>
+  </div>
+  <div class="num">14</div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="kicker">Évaluation et gouvernance de l'IA</div>
+  <h1 style="margin-bottom:18px">Évaluer les directions, surveiller les modèles</h1>
+  <div class="cols c2" style="gap:24px;margin-top:4px">
+    <img class="shot" src="captures/05_evaluation.png" alt="Évaluation des directions">
+    <img class="shot" src="captures/06_ia.png" alt="IA et MLOps">
+  </div>
+  <div class="cols c2" style="margin-top:22px;gap:24px">
+    <p style="font-size:16px"><strong>Évaluation</strong> : score composite sur 100 par direction (indicateurs, projets, réactivité), avec une méthode de calcul publiée.</p>
+    <p style="font-size:16px"><strong>IA et MLOps</strong> : confiance, dérive des données (PSI), registre des modèles, anomalies à qualifier, réentraînement en un clic, journal d'audit.</p>
+  </div>
+  <div class="num">15</div>
+</section>
+
+<!-- 16 Section déploiement -->
+<section class="slide section">
+  <div class="kicker">Partie 4</div>
+  <h1>Déploiement et exploitation</h1>
+  <p style="font-size:22px">Du commit à la production, puis la supervision du système et des modèles.</p>
+  <div class="num">16</div>
+</section>
+
+<!-- 17 CI/CD -->
+<section class="slide">
+  <div class="kicker">CI/CD · GitHub Actions</div>
+  <h1>Un pipeline qui bloque les modèles dégradés</h1>
+  <div class="pipeline">
+    <div class="stage"><div class="dot">1</div><b>Lint</b><span>ruff</span></div>
+    <div class="stage"><div class="dot">2</div><b>Entraînement</b><span>train.py → registre</span></div>
+    <div class="stage"><div class="dot" style="background:var(--orange)">3</div><b>Porte qualité</b><span>F1 ≥ 0,80 · AUC ≥ 0,65</span></div>
+    <div class="stage"><div class="dot">4</div><b>12 tests</b><span>pytest (API, RBAC, IA)</span></div>
+    <div class="stage"><div class="dot">5</div><b>Build front</b><span>Vite</span></div>
+    <div class="stage"><div class="dot">6</div><b>Images</b><span>push sur GHCR, tag = SHA</span></div>
+  </div>
+  <div class="cols c2">
+    <div class="card"><h2>Ce que vérifient les tests</h2>
+      <ul>
+        <li>Authentification obligatoire, refus des mauvais identifiants</li>
+        <li>RBAC : un agent ne peut pas modifier un projet (403)</li>
+        <li>Réclamations en darija et en arabe correctement classées et routées</li>
+        <li>Intervalles de prévision ordonnés (95 % ⊃ 80 %)</li>
+        <li>Recalcul du risque et trace dans l'audit</li>
+        <li>Métriques Prometheus exposées</li>
+      </ul></div>
+    <div class="card"><h2>Images Docker</h2>
+      <ul>
+        <li><strong>Backend</strong> : python:3.12-slim, utilisateur non root, modèles entraînés au build, HEALTHCHECK</li>
+        <li><strong>Frontend</strong> : build multi-étapes Node → Nginx, en-têtes de sécurité, reverse proxy /api</li>
+        <li>Lancement complet : <code>docker compose up -d --build</code></li>
+      </ul></div>
+  </div>
+  <div class="num">17</div>
+</section>
+
+<!-- 18 MLOps / supervision -->
+<section class="slide">
+  <div class="kicker">MLOps et supervision</div>
+  <h1>Superviser le système et les modèles</h1>
+  <div class="cols c3">
+    <div class="card"><span class="tag">Technique</span><h2>Prometheus + Grafana</h2>
+      <ul><li>Requêtes par seconde et par route</li><li>Latence p95</li><li>Taux d'erreurs 5xx</li><li>Tableau Grafana provisionné automatiquement</li></ul></div>
+    <div class="card"><span class="tag">Modèles</span><h2>Qualité en production</h2>
+      <ul><li>Distribution de la confiance</li><li>Taux de revue humaine</li><li><strong>PSI</strong> : dérive des catégories<br><span class="badge b-ok">&lt; 0,10 stable</span> <span class="badge b-warn">0,10–0,25</span> <span class="badge b-no">&gt; 0,25</span></li><li>Exactitude terrain, mesurée sur les validations des agents</li></ul></div>
+    <div class="card"><span class="tag">Cycle de vie</span><h2>Registre et réentraînement</h2>
+      <ul><li>Fiche par modèle : version, données, métriques, niveau de risque, propriétaire, supervision humaine</li><li>Réentraînement réservé à l'administrateur, puis rechargement à chaud et recalcul des prédictions</li><li>MLflow branché en option (variable MLFLOW_TRACKING_URI)</li></ul></div>
+  </div>
+  <div class="num">18</div>
+</section>
+
+<!-- 19 Sécurité -->
+<section class="slide">
+  <div class="kicker">Sécurité, conformité, IA responsable</div>
+  <h1>Une IA de confiance pour le service public</h1>
+  <div class="cols c2">
+    <table>
+      <tr><th>Exigence</th><th>Mise en œuvre</th></tr>
+      <tr><td><strong>Authentification</strong></td><td>JWT signé, mots de passe hachés (bcrypt)</td></tr>
+      <tr><td><strong>Moindre privilège</strong></td><td>4 rôles : ADMIN, DIR, CTRL, AGENT</td></tr>
+      <tr><td><strong>Traçabilité</strong></td><td>Journal d'audit de chaque action sensible</td></tr>
+      <tr><td><strong>Loi 09-08 / CNDP</strong></td><td>Portail sans donnée personnelle ; données synthétiques</td></tr>
+      <tr><td><strong>Loi 31-13</strong></td><td>KPI « accès à l'information » suivi</td></tr>
+      <tr><td><strong>Durcissement</strong></td><td>Conteneur non root, en-têtes HTTP, secrets en variables</td></tr>
+    </table>
+    <div class="card"><h2>Principes d'IA responsable</h2>
+      <ul>
+        <li><strong>Humain dans la boucle</strong> : revue sous le seuil de confiance, anomalies qualifiées par un agent</li>
+        <li><strong>Aucune décision automatique</strong> sur les projets : l'IA aide, l'élu décide</li>
+        <li><strong>Explicabilité</strong> : facteurs de risque, erreur de prévision affichée</li>
+        <li><strong>Évaluation honnête</strong> : test sur formulations inédites, limites publiées</li>
+        <li><strong>Versionnage</strong> : chaque prédiction est liée à sa version de modèle</li>
+      </ul></div>
+  </div>
+  <div class="num">19</div>
+</section>
+
+<!-- 20 Bilan -->
+<section class="slide">
+  <div class="kicker">Bilan</div>
+  <h1>Résultats, limites et perspectives</h1>
+  <div class="cols c3">
+    <div class="card"><h2>Livré</h2>
+      <ul><li>Application complète : 7 écrans, 21 routes d'API</li><li>4 modèles d'IA en production</li><li>Stack Docker à 5 services</li><li>CI/CD avec porte qualité</li><li>12 tests automatisés au vert</li></ul></div>
+    <div class="card"><h2>Limites assumées</h2>
+      <ul><li>Données synthétiques : les chiffres valident la chaîne, pas la performance réelle</li><li>Arabe standard faible (F1 0,53)</li><li>Retard de projet : AUC 0,70</li><li>Pas encore d'assistant conversationnel</li></ul></div>
+    <div class="card"><h2>Perspectives</h2>
+      <ul><li>Réentraîner sur les archives réelles de la commune</li><li>AraBERT / DarijaBERT pour le texte</li><li>Assistant RAG sur les PV du conseil</li><li>SSO (Keycloak), Kubernetes, sauvegardes</li><li>Open data des indicateurs publics</li></ul></div>
+  </div>
+  <div class="num">20</div>
+</section>
+
+<!-- 21 -->
+<section class="slide cover">
+  <div class="stripe"></div>
+  <div class="kicker">Merci</div>
+  <h1>Questions ?</h1>
+  <p>Démonstration en direct : <strong style="color:#fff">docker compose up</strong> → http://localhost:8080</p>
+  <div class="meta">Code source : sigu-egouvernance/ · backend, frontend, monitoring, CI<br>API documentée : http://localhost:8000/docs</div>
+</section>
+
+</body>
+</html>
